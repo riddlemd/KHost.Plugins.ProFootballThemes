@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/riddlemd/KHost/main/src/KHost.Abstractions/Models/Plugins/manifest.schema.json",
+  "id": "2cba9ff6-8a8b-42dc-9185-c9a76e1ab29a",
+  "name": "Pro Football Team Themes",
+  "version": "1.0.0",
+  "author": "KHost",
+  "description": "Console themes in the colours of all 32 North American pro football teams. An unofficial fan pack, not affiliated with or endorsed by any league or team.",
+  "icon": "palette",
+  "themes": [
+    {
+      "name": "Arizona Cardinals",
+      "file": "themes/football-arizona-cardinals.css"
+    },
+    {
+      "name": "Atlanta Falcons",
+      "file": "themes/football-atlanta-falcons.css"
+    },
+    {
+      "name": "Baltimore Ravens",
+      "file": "themes/football-baltimore-ravens.css"
+    },
+    {
+      "name": "Buffalo Bills",
+      "file": "themes/football-buffalo-bills.css"
+    },
+    {
+      "name": "Carolina Panthers",
+      "file": "themes/football-carolina-panthers.css"
+    },
+    {
+      "name": "Chicago Bears",
+      "file": "themes/football-chicago-bears.css"
+    },
+    {
+      "name": "Cincinnati Bengals",
+      "file": "themes/football-cincinnati-bengals.css"
+    },
+    {
+      "name": "Cleveland Browns",
+      "file": "themes/football-cleveland-browns.css"
+    },
+    {
+      "name": "Dallas Cowboys",
+      "file": "themes/football-dallas-cowboys.css"
+    },
+    {
+      "name": "Denver Broncos",
+      "file": "themes/football-denver-broncos.css"
+    },
+    {
+      "name": "Detroit Lions",
+      "file": "themes/football-detroit-lions.css"
+    },
+    {
+      "name": "Green Bay Packers",
+      "file": "themes/football-green-bay-packers.css"
+    },
+    {
+      "name": "Houston Texans",
+      "file": "themes/football-houston-texans.css"
+    },
+    {
+      "name": "Indianapolis Colts",
+      "file": "themes/football-indianapolis-colts.css"
+    },
+    {
+      "name": "Jacksonville Jaguars",
+      "file": "themes/football-jacksonville-jaguars.css"
+    },
+    {
+      "name": "Kansas City Chiefs",
+      "file": "themes/football-kansas-city-chiefs.css"
+    },
+    {
+      "name": "Las Vegas Raiders",
+      "file": "themes/football-las-vegas-raiders.css"
+    },
+    {
+      "name": "Los Angeles Chargers",
+      "file": "themes/football-los-angeles-chargers.css"
+    },
+    {
+      "name": "Los Angeles Rams",
+      "file": "themes/football-los-angeles-rams.css"
+    },
+    {
+      "name": "Miami Dolphins",
+      "file": "themes/football-miami-dolphins.css"
+    },
+    {
+      "name": "Minnesota Vikings",
+      "file": "themes/football-minnesota-vikings.css"
+    },
+    {
+      "name": "New England Patriots",
+      "file": "themes/football-new-england-patriots.css"
+    },
+    {
+      "name": "New Orleans Saints",
+      "file": "themes/football-new-orleans-saints.css"
+    },
+    {
+      "name": "New York Giants",
+      "file": "themes/football-new-york-giants.css"
+    },
+    {
+      "name": "New York Jets",
+      "file": "themes/football-new-york-jets.css"
+    },
+    {
+      "name": "Philadelphia Eagles",
+      "file": "themes/football-philadelphia-eagles.css"
+    },
+    {
+      "name": "Pittsburgh Steelers",
+      "file": "themes/football-pittsburgh-steelers.css"
+    },
+    {
+      "name": "San Francisco 49ers",
+      "file": "themes/football-san-francisco-49ers.css"
+    },
+    {
+      "name": "Seattle Seahawks",
+      "file": "themes/football-seattle-seahawks.css"
+    },
+    {
+      "name": "Tampa Bay Buccaneers",
+      "file": "themes/football-tampa-bay-buccaneers.css"
+    },
+    {
+      "name": "Tennessee Titans",
+      "file": "themes/football-tennessee-titans.css"
+    },
+    {
+      "name": "Washington Commanders",
+      "file": "themes/football-washington-commanders.css"
+    }
+  ]
+}

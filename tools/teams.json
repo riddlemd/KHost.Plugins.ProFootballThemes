@@ -1,0 +1,52 @@
+{
+  "plugin": {
+    "id": "2cba9ff6-8a8b-42dc-9185-c9a76e1ab29a",
+    "name": "Pro Football Team Themes",
+    "version": "1.0.0",
+    "author": "KHost",
+    "description": "Console themes in the colours of all 32 North American pro football teams. An unofficial fan pack, not affiliated with or endorsed by any league or team.",
+    "icon": "palette"
+  },
+  "prefix": "football",
+  "teamCount": 32,
+  "source": "Team colours from nflverse's teams_colors_logos.csv (github.com/nflverse/nflverse-pbp), with current official shades for teams whose palette changed since (Bears, Buccaneers, Chargers, Colts, Cowboys, Jets, Saints, Steelers, Titans).",
+  "roles": {
+    "dark": "The team's darkest colour: it tints the backgrounds. Black teams lean on their primary's hue instead.",
+    "primary": "Buttons, selections and the playing song. Lightened as needed to read on the dark background.",
+    "accent": "Links, badges and highlights. Lightened as needed in the same way."
+  },
+  "teams": [
+    { "id": "football-arizona-cardinals",        "name": "Arizona Cardinals",      "dark": "#000000", "primary": "#97233F", "accent": "#FFB612" },
+    { "id": "football-atlanta-falcons",          "name": "Atlanta Falcons",        "dark": "#000000", "primary": "#A71930", "accent": "#A5ACAF" },
+    { "id": "football-baltimore-ravens",         "name": "Baltimore Ravens",       "dark": "#241773", "primary": "#241773", "accent": "#9E7C0C" },
+    { "id": "football-buffalo-bills",            "name": "Buffalo Bills",          "dark": "#00338D", "primary": "#00338D", "accent": "#C60C30" },
+    { "id": "football-carolina-panthers",        "name": "Carolina Panthers",      "dark": "#000000", "primary": "#0085CA", "accent": "#BFC0BF" },
+    { "id": "football-chicago-bears",            "name": "Chicago Bears",          "dark": "#0B162A", "primary": "#C83803", "accent": "#0B162A" },
+    { "id": "football-cincinnati-bengals",       "name": "Cincinnati Bengals",     "dark": "#000000", "primary": "#FB4F14", "accent": "#FFFFFF" },
+    { "id": "football-cleveland-browns",         "name": "Cleveland Browns",       "dark": "#311D00", "primary": "#FF3C00", "accent": "#311D00" },
+    { "id": "football-dallas-cowboys",           "name": "Dallas Cowboys",         "dark": "#041E42", "primary": "#003594", "accent": "#869397" },
+    { "id": "football-denver-broncos",           "name": "Denver Broncos",         "dark": "#002244", "primary": "#FB4F14", "accent": "#002244" },
+    { "id": "football-detroit-lions",            "name": "Detroit Lions",          "dark": "#000000", "primary": "#0076B6", "accent": "#B0B7BC" },
+    { "id": "football-green-bay-packers",        "name": "Green Bay Packers",      "dark": "#203731", "primary": "#FFB612", "accent": "#203731" },
+    { "id": "football-houston-texans",           "name": "Houston Texans",         "dark": "#03202F", "primary": "#A71930", "accent": "#03202F" },
+    { "id": "football-indianapolis-colts",       "name": "Indianapolis Colts",     "dark": "#002C5F", "primary": "#002C5F", "accent": "#A2AAAD" },
+    { "id": "football-jacksonville-jaguars",     "name": "Jacksonville Jaguars",   "dark": "#101820", "primary": "#006778", "accent": "#D7A22A" },
+    { "id": "football-kansas-city-chiefs",       "name": "Kansas City Chiefs",     "dark": "#000000", "primary": "#E31837", "accent": "#FFB612" },
+    { "id": "football-las-vegas-raiders",        "name": "Las Vegas Raiders",      "dark": "#000000", "primary": "#A5ACAF", "accent": "#FFFFFF" },
+    { "id": "football-los-angeles-chargers",     "name": "Los Angeles Chargers",   "dark": "#0A2342", "primary": "#0080C6", "accent": "#FFC20E" },
+    { "id": "football-los-angeles-rams",         "name": "Los Angeles Rams",       "dark": "#001532", "primary": "#003594", "accent": "#FFD100" },
+    { "id": "football-miami-dolphins",           "name": "Miami Dolphins",         "dark": "#005778", "primary": "#008E97", "accent": "#FC4C02" },
+    { "id": "football-minnesota-vikings",        "name": "Minnesota Vikings",      "dark": "#4F2683", "primary": "#4F2683", "accent": "#FFC62F" },
+    { "id": "football-new-england-patriots",     "name": "New England Patriots",   "dark": "#002244", "primary": "#C60C30", "accent": "#B0B7BC" },
+    { "id": "football-new-orleans-saints",       "name": "New Orleans Saints",     "dark": "#101820", "primary": "#D3BC8D", "accent": "#FFFFFF" },
+    { "id": "football-new-york-giants",          "name": "New York Giants",        "dark": "#0B2265", "primary": "#0B2265", "accent": "#A71930" },
+    { "id": "football-new-york-jets",            "name": "New York Jets",          "dark": "#125740", "primary": "#125740", "accent": "#FFFFFF" },
+    { "id": "football-philadelphia-eagles",      "name": "Philadelphia Eagles",    "dark": "#004C54", "primary": "#004C54", "accent": "#A5ACAF" },
+    { "id": "football-pittsburgh-steelers",      "name": "Pittsburgh Steelers",    "dark": "#101820", "primary": "#FFB612", "accent": "#A5ACAF" },
+    { "id": "football-san-francisco-49ers",      "name": "San Francisco 49ers",    "dark": "#000000", "primary": "#AA0000", "accent": "#B3995D" },
+    { "id": "football-seattle-seahawks",         "name": "Seattle Seahawks",       "dark": "#002244", "primary": "#69BE28", "accent": "#A5ACAF" },
+    { "id": "football-tampa-bay-buccaneers",     "name": "Tampa Bay Buccaneers",   "dark": "#34302B", "primary": "#D50A0A", "accent": "#FF7900" },
+    { "id": "football-tennessee-titans",         "name": "Tennessee Titans",       "dark": "#0C2340", "primary": "#4B92DB", "accent": "#C8102E" },
+    { "id": "football-washington-commanders",    "name": "Washington Commanders",  "dark": "#5A1414", "primary": "#FFB612", "accent": "#FFFFFF" }
+  ]
+}

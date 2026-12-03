@@ -97,6 +97,26 @@ class ThemeTests(unittest.TestCase):
                 missing = required - set(values((build.THEMES / f"{team['id']}.css").read_text()))
                 self.assertEqual(set(), missing)
 
+    def test_lifting_keeps_each_teams_hues(self) -> None:
+        """A colour lightened to read on the dark console keeps the hue fans know: royal blue stays blue, red
+        stays red (lightening in HSL turned the blue-and-red teams purple)."""
+        for team in self.teams:
+            p = build.palette(team)
+            for role in ("primary", "accent"):
+                source, lifted = build.oklch(team[role]), build.oklch(p[role])
+                if source[1] < 0.04 or lifted[1] < 0.04:
+                    continue  # greys, black and white have no hue to keep
+                drift = abs((source[2] - lifted[2] + 180) % 360 - 180)
+                with self.subTest(team["name"], role=role):
+                    self.assertLess(drift, 6, f"{team[role]} became {p[role]}")
+
+    def test_borders_are_neutral(self) -> None:
+        for team in self.teams:
+            css = (build.THEMES / f"{team['id']}.css").read_text()
+            accent = build.rgba(build.palette(team)["accent"], 0.28)
+            with self.subTest(team["name"]):
+                self.assertNotIn(f"--kh-border: {accent}", css)
+
     def test_every_theme_is_readable(self) -> None:
         c = build.contrast
         for team in self.teams:

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import colorsys
 import json
+import math
 import sys
 import zipfile
 from pathlib import Path
@@ -66,12 +67,54 @@ def contrast(a: str, b: str) -> float:
     return (la + 0.05) / (lb + 0.05)
 
 
+# Colours are lightened in OKLCH, a space built to match how people see colour: changing its lightness
+# keeps the hue and saturation a person perceives. Lightening in HSL instead drifts a royal blue to periwinkle
+# and a red to pink, which turned the blue-and-red teams purple.
+
+def _to_linear(c: float) -> float:
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _from_linear(c: float) -> float:
+    return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def oklch(colour: str) -> tuple[float, float, float]:
+    """(lightness 0..1, chroma, hue in degrees) of a hex colour."""
+    r, g, b = (_to_linear(v) for v in rgb(colour))
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    lightness = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s
+    a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+    b2 = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    return lightness, math.hypot(a, b2), math.degrees(math.atan2(b2, a)) % 360
+
+
+def from_oklch(lightness: float, chroma: float, hue: float) -> str:
+    """The hex colour for an OKLCH value, giving up chroma (never hue) where the screen cannot show it."""
+    lightness = max(0.0, min(1.0, lightness))
+    while True:
+        a, b = chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))
+        l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3
+        m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3
+        s = (lightness - 0.0894841775 * a - 1.2914855480 * b) ** 3
+        linear = (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                  -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                  -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+        if chroma <= 0 or all(-1e-4 <= v <= 1 + 1e-4 for v in linear):
+            return hex_(tuple(_from_linear(max(0.0, min(1.0, v))) for v in linear))
+        chroma = max(0.0, chroma - 0.002)
+
+
 def lift(colour: str, against: str, target: float) -> str:
     """Raise a colour's lightness, keeping its hue, until it reaches `target` contrast with `against`."""
-    h, l, s = hls(colour)
-    while contrast(from_hls(h, l, s), against) < target and l < 1.0:
-        l = min(1.0, l + 0.01)
-    return from_hls(h, l, s)
+    lightness, chroma, hue = oklch(colour)
+    lifted = colour
+    while contrast(lifted, against) < target and lightness < 1.0:
+        lightness = min(1.0, lightness + 0.005)
+        lifted = from_oklch(lightness, chroma, hue)
+    return lifted
 
 
 def settle(colour: str, card: str, floor: float, light: str, dark: str) -> str:
@@ -79,22 +122,21 @@ def settle(colour: str, card: str, floor: float, light: str, dark: str) -> str:
 
     A mid-tone (a bright red, a powder blue) fits neither white nor dark words at 4.5:1, so it is moved the
     shortest way up or down until one of them fits."""
-    h, l0, s = hls(colour)
+    lightness, chroma, hue = oklch(colour)
 
-    def fits(l: float) -> bool:
-        c = from_hls(h, l, s)
-        return contrast(c, card) >= floor and max(contrast(light, c), contrast(dark, c)) >= BUTTON_TEXT
+    def fits(candidate: str) -> bool:
+        return contrast(candidate, card) >= floor and max(contrast(light, candidate), contrast(dark, candidate)) >= BUTTON_TEXT
 
-    for step in range(101):
-        for l in (l0 + step / 100, l0 - step / 100):
-            if 0.0 <= l <= 1.0 and fits(l):
-                return from_hls(h, l, s)
+    for step in range(201):
+        for l in (lightness + step / 200, lightness - step / 200):
+            if 0.0 <= l <= 1.0 and fits(candidate := from_oklch(l, chroma, hue)):
+                return candidate
     raise ValueError(f"no lightness of {colour} fits")
 
 
 def shift(colour: str, by: float) -> str:
-    h, l, s = hls(colour)
-    return from_hls(h, l + by, s)
+    lightness, chroma, hue = oklch(colour)
+    return from_oklch(lightness + by, chroma, hue)
 
 
 def rgba(colour: str, alpha: float) -> str:
@@ -164,8 +206,8 @@ def stylesheet(team: dict, p: dict[str, str]) -> str:
   --kh-bg-card-dark: {p['card_dark']};
   --kh-bg-elevated: {p['elevated']};
   --kh-bg-input: {p['input']};
-  --kh-border: {rgba(p['accent'], 0.28)};
-  --kh-border-bright: {rgba(p['accent'], 0.55)};
+  --kh-border: {rgba(p['text_secondary'], 0.22)};
+  --kh-border-bright: {rgba(p['text_secondary'], 0.45)};
   --kh-text: {p['text']};
   --kh-text-secondary: {p['text_secondary']};
   --kh-text-muted: {p['text_muted']};
